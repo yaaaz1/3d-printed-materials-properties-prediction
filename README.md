@@ -90,7 +90,7 @@ printprops/
 │   └── materials/
 │       └── alsi10mg.json          # material properties with source notes
 ├── src/
-│   └── am3d/
+│   └── printprops/
 │       ├── __init__.py
 │       ├── config.py              # block, laser and process settings
 │       ├── mesh.py                # hexahedral mesh of the block
