@@ -270,16 +270,15 @@ def write_static_deck(path, alloy: Alloy, spec: Specimen, peak_temperatures: dic
     _tablem1(model, TABLE_ALPHA, *alloy.table("expansion"))
 
     # MATT1 links the three tables to the material.
-    # Note: this card is built, then added by hand, because pyNastran does not add it by itself.
-    model._add_methods._add_material_dependence_object(
-        model.add_matt1(1, e_table=TABLE_E, nu_table=TABLE_NU, a_table=TABLE_ALPHA))
+    model.add_matt1(1, e_table=TABLE_E, nu_table=TABLE_NU, a_table=TABLE_ALPHA)
 
     # PSOLID: all cubes are made of material 1.
     model.add_psolid(1, 1)
 
     # TEMP gives the temperature of each point, from the thermal calculation.
-    # "int(n)" is the point number and "float(T)" is its temperature.
-    model.add_temp(TEMP_SET_PEAK, {int(n): float(T) for n, T in peak_temperatures.items()})
+    # A TEMP card holds only a few points, so we write one card for each point.
+    for n, T in peak_temperatures.items():
+        model.add_temp(TEMP_SET_PEAK, {int(n): float(T)})
 
     # --- Restraints: the part must not be able to slide or spin in space ---
 
