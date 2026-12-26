@@ -1,4 +1,4 @@
-# Elastic and strength properties prediction of 3D-printed materials
+# Prediction of elastic and strength properties of 3D-printed materials
 
 ## References
 
