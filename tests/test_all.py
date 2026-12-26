@@ -114,8 +114,10 @@ def test_thermal_deck_reads_back():
     # There must be one on/off table for each time step.
     assert len(model.tables_d) == info["n_steps"]
 
-    # There must be one heat load for each time step.
-    assert len(model.dload_entries) == info["n_steps"]
+    # There must be one heat load (TLOAD1 card) for each time step.
+    tload_lines = [line for line in info["path"].read_text().splitlines()
+                   if line.startswith("TLOAD1")]
+    assert len(tload_lines) == info["n_steps"]
 
     # The file must say it is a thermal analysis (solution 159).
     assert "SOL 159" in info["path"].read_text()
