@@ -1,0 +1,191 @@
+{
+  "alloy": "AlSi10Mg",
+  "process": "LPBF",
+  "material_state": "Reference literature dataset; properties are not universal and depend on build parameters, orientation, and heat treatment.",
+  "density_kg_m3": 2670,
+  "tables": {
+    "elastic": {
+      "T_C": [
+        20,
+        100,
+        200,
+        300,
+        400
+      ],
+      "E_Pa": [
+        69000000000.0,
+        67000000000.0,
+        62000000000.0,
+        53000000000.0,
+        41000000000.0
+      ],
+      "nu": [
+        0.33,
+        0.33,
+        0.33,
+        0.33,
+        0.33
+      ],
+      "source_note": "E values are provisional engineering reference values, not a single internally consistent experimental series. Poisson ratio is assumed constant."
+    },
+    "plastic": {
+      "T_C": [
+        20,
+        100,
+        200,
+        300,
+        400
+      ],
+      "yield_strength_Pa": [
+        195000000.0,
+        150000000.0,
+        105000000.0,
+        70000000.0,
+        30000000.0
+      ],
+      "source_note": "Provisional values from the earlier proposed dataset; not validated against a single identified test condition. Do not treat as calibrated plastic stress-strain curves."
+    },
+    "tensile": {
+      "T_C": [
+        25,
+        100,
+        200,
+        300,
+        400
+      ],
+      "elastic_modulus_Pa": [
+        76000000000.0,
+        65000000000.0,
+        59000000000.0,
+        49000000000.0,
+        18000000000.0
+      ],
+      "yield_strength_Pa": [
+        322000000.0,
+        298000000.0,
+        236000000.0,
+        143000000.0,
+        25000000.0
+      ],
+      "ultimate_strength_Pa": [
+        460000000.0,
+        382000000.0,
+        266000000.0,
+        150000000.0,
+        30000000.0
+      ],
+      "elongation_percent": [
+        6.94,
+        13.14,
+        23.73,
+        26.56,
+        75.02
+      ],
+      "source_note": "Values transcribed in the previous response as attributed to Cao et al.; the paper/table has not been independently rechecked in this turn. Verify before using for validation or publication."
+    },
+    "conductivity": {
+      "T_C": [
+        20,
+        100,
+        200,
+        300,
+        400
+      ],
+      "k_W_mK": [
+        147,
+        155,
+        159,
+        159,
+        155
+      ],
+      "source_note": "Thermophysical reference series attributed in the previous response to an MDPI 2022 paper; verify exact specimen condition and table."
+    },
+    "specific_heat": {
+      "T_C": [
+        20,
+        100,
+        200,
+        300,
+        400
+      ],
+      "cp_J_kgK": [
+        739,
+        755,
+        797,
+        838,
+        922
+      ],
+      "source_note": "Thermophysical reference series attributed in the previous response to an MDPI 2022 paper; verify exact specimen condition and table."
+    },
+    "expansion": {
+      "T_C": [
+        20,
+        100,
+        200,
+        300,
+        400
+      ],
+      "alpha_1_K": [
+        2.17e-05,
+        2.25e-05,
+        2.35e-05,
+        2.33e-05,
+        2.55e-05
+      ],
+      "source_note": "Provisional values; no independently verified source mapping is available in this turn."
+    },
+    "phase_change": {
+      "solidus_K": 831,
+      "liquidus_K": 867,
+      "latent_heat_J_kg": 423000,
+      "source_note": "Values attributed in the previous response to an SAE publication; exact alloy condition and source table require verification."
+    }
+  },
+  "plasticity_model": {
+    "status": "incomplete",
+    "reason": "A true temperature-dependent plasticity model requires experimental stress-strain curves (or digitized points) at each temperature. Yield and ultimate strength alone are insufficient to define the plastic hardening curve.",
+    "required_fields": [
+      "T_C",
+      "true_plastic_strain",
+      "true_stress_Pa"
+    ]
+  },
+  "sources": [
+    {
+      "key": "Cao_2021",
+      "citation": "Cao et al. (2021), Microstructure evolution and mechanical properties at high temperature of selective laser melted AlSi10Mg.",
+      "url": null,
+      "status": "Bibliographic details and data table need independent verification before citation."
+    },
+    {
+      "key": "MDPI_2022",
+      "citation": "MDPI (2022), Determination of Heat Transfer Coefficient by Inverse Analyzing for Selective Laser Melting (SLM) of AlSi10Mg.",
+      "url": null,
+      "status": "Exact authors, DOI, table numbers, and specimen condition need independent verification."
+    },
+    {
+      "key": "GKN_Additive",
+      "citation": "GKN Additive, AlSi10Mg material specification.",
+      "url": null,
+      "status": "Datasheet revision and process condition need verification."
+    },
+    {
+      "key": "3T_Additive",
+      "citation": "3T Additive Manufacturing, Aluminium AlSi10Mg datasheet.",
+      "url": null,
+      "status": "Datasheet revision and process condition need verification."
+    },
+    {
+      "key": "SAE_AM",
+      "citation": "An Integrated Model for Prediction of Process-Structure-Property Relationship for Additively Manufactured Materials.",
+      "url": null,
+      "status": "Full bibliographic details and table mapping need verification."
+    }
+  ],
+  "usage_warnings": [
+    "Do not combine values from different sources or material conditions as though they describe one specimen.",
+    "Do not use the tensile table and plastic table interchangeably.",
+    "The elastic and thermophysical values are reference inputs, not a validated constitutive model.",
+    "For publication-quality work, record build orientation, heat treatment, porosity, test standard, and source table for every property."
+  ]
+}
