@@ -22,6 +22,6 @@ The models use structural and aerodynamic matrices to assemble a state-space sys
 
    An interactive MATLAB App Designer application (v5) for 2-DOF, 3-DOF and 4-DOF assumed-shape models. It uses 12-point Gauss-Legendre quadrature and `matchpairs` for eigenvalue tracking. It provides tabs for critical speeds vs. sweep, V-f and V-g plots (with a sweep angle slider), assumptions and trade-offs, and LaTeX/PDF export, alongside PNG/SVG figure export.
 
-The standalone scripts include structural damping, which can be switched on or off using the `damping_Y_N` parameter. Their aerodynamic damping formulation includes the unsteady term M_{\dot\theta}.
+The standalone scripts include structural damping, which can be switched on or off using the `damping_Y_N` parameter. Their aerodynamic damping formulation includes the unsteady term $M_{\dot\theta}$.
 
 Run the standalone scripts separately. Launch `dynamicapp.m` from MATLAB or App Designer.
