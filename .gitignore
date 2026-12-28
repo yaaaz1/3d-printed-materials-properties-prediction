@@ -1,1 +1,6 @@
-
+__pycache__/
+results/
+*.f06
+*.op2
+*.log
+.DS_Store
