@@ -142,7 +142,6 @@ Inside each folder (for example `results/run01`):
 
 ---
 
-# Prediction of elastic and strength properties of 3D-printed materials
 
 ## References
 1. I. V. Sherrill, P. L. Bishay, "Effects of Infill Architecture, Density, and Wall Thickness on the Effective Mechanical Properties of 3D-Printed PLA" *Polymers*, vol. 18, no. 23: 3004, 2026.
