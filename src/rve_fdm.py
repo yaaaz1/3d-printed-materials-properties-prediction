@@ -21,12 +21,13 @@ import numpy as np
 
 
 
-# 1. FIXED SETTINGS
+# 1. FIXED PARAMETERS
 
-L = 0.004                  # RVE side [m]
-N = 40                     # voxels per direction
-DELTA = L / N              # voxel side [m]
-W_ROAD = 0.0004            # nominal raster-road width [m]
+L = 0.004                  # RVE side length [m] (for a cubic domain Lx = Ly = Lz = L)
+N = 40                     # number of voxels (subdivisions) along each axis or grid size
+                           # (for a cubic domain Nx = Ny = Nz = N, which produces N^3 = 640000 elements)
+Delta = L / N              # voxel side [m] (for cubic voxels Δx = Δy = Δz = Δ)
+rw = 0.0004                # nominal raster width [m] (theoretical width of a single deposited filament bead)
 
 E_BULK = 3.0e9             # solid PLA Young's modulus [Pa]; literature-based estimate
 NU_BULK = 0.36              # Poisson's ratio; provisional value
